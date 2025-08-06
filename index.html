@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Love! 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffe0f0, #ffc1e3);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100vh;
+      padding: 40px;
+      animation: fadeIn 1s ease;
+      position: absolute;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h1 {
+      font-size: 2.7em;
+      color: #e91e63;
+      margin-bottom: 20px;
+      animation: glow 2s infinite ease-in-out;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 10px #ff4081; }
+      50% { text-shadow: 0 0 20px #ff79a6; }
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #555;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 250px;
+      border-radius: 15px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1em;
+      margin: 0 10px;
+      border: none;
+      background: #e91e63;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #d81b60;
+    }
+
+    .footer {
+      font-size: 0.9em;
+      color: #999;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h1>🎉 Happy Birthday, My Love! 💖</h1>
+    <p>You light up my life every single day. Today is all about YOU!</p>
+    <img src="87_IMG_20241110_090009_257.jpg"   alt="Balloons">
+    <div class="buttons">
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h1>📸 Sweet Memories</h1>
+    <p>From laughs to adventures — every moment with you is magic ✨</p>
+    <img src="56_IMG_20241109_213642_888.jpg" alt="Memories">
+    <div class="buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h1>💌 A Letter from My Heart</h1>
+    <p>
+      You are my sunshine, my safe space, and my favorite person.  
+      On your special day, I just want to say thank you for being in my life.  
+      I love you more than words can say. 💖
+    </p>
+    <img src="58_IMG_20241109_213646_549.jpg" alt="Love Letter">
+    <div class="buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <h1>🎁 A Final Surprise!</h1>
+    <p>You're my gift every day — but today, you get all the love, all the hugs, and all the kisses! 💋</p>
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Final Surprise">
+    <div class="buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+    </div>
+    <div class="footer">With all my heart, <br><strong>[AJAY]</strong></div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) slide.classList.add('active');
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+  </script>
+
+</body>
+</html>
